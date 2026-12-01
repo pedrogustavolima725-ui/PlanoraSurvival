@@ -1606,7 +1606,20 @@
   }
 
   // botões
-  $('btn-new').onclick = () => { if (hasSave() && !confirm('Começar um novo jogo apaga o progresso salvo. Continuar?')) return; clearSave(); startNew(); };
+  let confirmNew = false;
+  $('btn-new').onclick = () => {
+    // confirmação na própria página (sem confirm(), que pode estar bloqueado)
+    if (hasSave() && !confirmNew) {
+      confirmNew = true;
+      $('btn-new').textContent = 'Apagar salvamento e começar?';
+      setTimeout(() => { confirmNew = false; $('btn-new').textContent = 'Novo jogo'; }, 4000);
+      return;
+    }
+    confirmNew = false;
+    $('btn-new').textContent = 'Novo jogo';
+    clearSave();
+    startNew();
+  };
   $('btn-continue').onclick = () => { if (!load()) { toast('Não foi possível carregar o jogo salvo.', 'bad'); } };
   $('btn-help').onclick = () => show('help');
   $('btn-help2').onclick = () => show('help');
