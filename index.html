@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planora Survival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="topleft">
+      <div id="stats">
+        <div class="stat" data-k="vida" title="Vida"><span class="ic">❤️</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+        <div class="stat" data-k="fome" title="Fome"><span class="ic">🍗</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+        <div class="stat" data-k="sede" title="Sede"><span class="ic">💧</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+        <div class="stat" data-k="calor" title="Calor"><span class="ic">🌡️</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+        <div class="stat" data-k="energia" title="Energia"><span class="ic">⚡</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+      </div>
+      <div id="goal"><div class="goal-title">Objetivo</div><div id="goaltext"></div></div>
+    </div>
+    <div id="clock"></div>
+    <div id="mapwrap"><canvas id="minimap" width="160" height="160"></canvas></div>
+    <div id="beaconbar" class="hidden"><div class="lbl">📡 Sinal de resgate</div><div class="bar"><div class="fill"></div></div></div>
+    <div id="toasts"></div>
+    <div id="bottom">
+      <div id="selname"></div>
+      <div id="tools"></div>
+      <div id="hotbar"></div>
+      <div id="hint"><b>C</b> Criar · <b>F</b> Beber · <b>Botão direito</b> Usar · <b>H</b> Ajuda</div>
+    </div>
+  </div>
+
+  <!-- Criação -->
+  <div id="craft" class="panel hidden">
+    <div class="panel-head"><h2>🛠️ Criação</h2><button class="x" data-close="craft">✕</button></div>
+    <div id="recipes"></div>
+    <p class="muted">Ferramentas e armas funcionam automaticamente depois de criadas. <b>C</b> ou <b>Esc</b> para fechar.</p>
+  </div>
+
+  <!-- Menu inicial -->
+  <div id="menu" class="overlay">
+    <div class="card title-card">
+      <div class="logo">PLANORA<span>SURVIVAL</span></div>
+      <p class="tag">Sua nave caiu em um planeta desconhecido. Sobreviva às noites, reúna recursos e construa um sinalizador de resgate.</p>
+      <div class="btns">
+        <button id="btn-new" class="primary">Novo jogo</button>
+        <button id="btn-continue">Continuar</button>
+        <button id="btn-help">Como jogar</button>
+      </div>
+      <p class="muted small">Requer teclado e mouse · O progresso é salvo automaticamente</p>
+    </div>
+  </div>
+
+  <!-- Ajuda -->
+  <div id="help" class="overlay hidden">
+    <div class="card help-card">
+      <h2>Como jogar</h2>
+      <div class="cols">
+        <div>
+          <h3>Controles</h3>
+          <ul>
+            <li><kbd>W A S D</kbd> / setas — mover</li>
+            <li><kbd>Shift</kbd> — correr (gasta energia)</li>
+            <li><kbd>Clique esquerdo</kbd> — coletar / atacar (segure)</li>
+            <li><kbd>Clique direito</kbd> ou <kbd>E</kbd> — usar item selecionado (comer, curar, construir, alimentar fogueira)</li>
+            <li><kbd>F</kbd> — beber água (perto de água)</li>
+            <li><kbd>C</kbd> — menu de criação</li>
+            <li><kbd>1</kbd>–<kbd>0</kbd> / roda do mouse — selecionar item</li>
+            <li><kbd>Q</kbd> — descartar 1 item (<kbd>Shift+Q</kbd> a pilha)</li>
+            <li><kbd>M</kbd> — som · <kbd>Esc</kbd> — pausar</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sobrevivência</h3>
+          <ul>
+            <li>🍗 <b>Fome</b> e 💧 <b>Sede</b> caem com o tempo. Coma frutas de arbustos e carne; beba em lagos e rios.</li>
+            <li>🌡️ <b>Calor</b> cai à noite. Fique perto de uma fogueira para se aquecer.</li>
+            <li>🌙 À noite surgem <b>Rastejadores</b>. Eles temem o fogo e se desfazem ao amanhecer.</li>
+            <li>🔥 Fogueiras queimam madeira. Alimente-as com o botão direito segurando madeira.</li>
+            <li>💎 Cristais ficam nas regiões rochosas e exigem picareta.</li>
+            <li>📡 Construa o <b>Sinalizador</b> e defenda-o até carregar para ser resgatado!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btns"><button class="primary" data-close="help">Entendi</button></div>
+    </div>
+  </div>
+
+  <!-- Pausa -->
+  <div id="pause" class="overlay hidden">
+    <div class="card">
+      <h2>Pausado</h2>
+      <div class="btns col">
+        <button id="btn-resume" class="primary">Continuar</button>
+        <button id="btn-help2">Como jogar</button>
+        <button id="btn-mute">Som: ligado</button>
+        <button id="btn-quit">Salvar e sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fim de jogo -->
+  <div id="over" class="overlay hidden">
+    <div class="card">
+      <h2 id="over-title">Você não sobreviveu</h2>
+      <p id="over-text"></p>
+      <div id="over-stats"></div>
+      <div class="btns"><button id="btn-again" class="primary">Jogar de novo</button><button id="btn-menu">Menu</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
