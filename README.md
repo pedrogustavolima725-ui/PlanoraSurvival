@@ -1,49 +1,57 @@
 # PlanoraSurvival
 
-Jogo de sobrevivência 2D para navegador. Sua nave caiu no planeta alienígena **Planora**: colete recursos, crie ferramentas, mantenha-se alimentado, hidratado e aquecido, sobreviva às criaturas da noite e construa um **sinalizador de resgate**.
+Jogo de sobrevivência zumbi em **primeira pessoa** e 3D, que roda no navegador. Dia 41 após o surto: Planora era uma cidade tranquila do interior e agora as ruas pertencem aos mortos. Saqueie casas e lojas, gerencie fome, sede e infecção, construa barricadas e resista às hordas.
 
-Feito em HTML, CSS e JavaScript puro, sem dependências nem etapa de build.
+Feito com JavaScript puro e [Three.js](https://threejs.org/) r128, que está incluído em `vendor/`. Não tem etapa de build nem dependências para instalar.
 
 ## Como jogar
 
-Abra `index.html` em um navegador moderno. Se preferir, sirva a pasta localmente:
+Sirva a pasta com qualquer servidor estático e abra no navegador:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Depois acesse http://localhost:8000.
+Depois acesse http://localhost:8000. Abrir o `index.html` direto do disco também funciona na maioria dos navegadores.
+
+Clique na tela para o mouse controlar a visão. `Esc` libera o cursor e pausa.
 
 ### Controles
 
 | Tecla | Ação |
 |---|---|
-| `W A S D` / setas | Mover |
-| `Shift` | Correr (gasta energia) |
-| Clique esquerdo (segurar) | Coletar recursos / atacar |
-| Clique direito ou `E` | Usar item selecionado: comer, curar, construir, alimentar fogueira |
-| `F` | Beber água (perto de lagos e do mar) |
-| `C` | Menu de criação |
-| `1`–`0`, `-`, `=` / roda do mouse | Selecionar item |
-| `Q` / `Shift+Q` | Descartar 1 item / a pilha |
-| `H` | Ajuda · `M` som · `Esc` pausa |
+| `W A S D` | Mover · `Shift` correr |
+| Mouse | Olhar |
+| Clique esquerdo | Atacar / atirar |
+| Botão direito | Mirar pela mira da arma |
+| `R` | Recarregar (girar peça no modo construção) |
+| `1`–`5` / roda do mouse | Trocar arma |
+| `E` / `G` | Interagir / ação secundária (revistar, dormir, desmontar carro, encher garrafa…) |
+| `Tab` / `C` | Mochila / criação |
+| `L` | Lanterna |
+| `Q` / `Z` / `X` | Curar / comer / beber rápido |
+| `H` | Ajuda · `M` som |
 
-## Mecânicas
+## O que tem no jogo
 
-- **Mundo procedural**: cada partida gera uma ilha nova, com oceano, praias, lagos, campos, florestas e regiões rochosas com cristais.
-- **Necessidades**: vida, fome, sede, calor e energia. Quando fome, sede ou calor chegam a zero, você perde vida. Se todos estiverem bem, a vida se recupera.
-- **Ciclo dia/noite** (4 minutos por dia): à noite a temperatura cai e surgem **Rastejadores**. A partir do dia 3 também aparecem **Brutos**. Eles temem o fogo e se desfazem ao amanhecer.
-- **Fogueiras**: aquecem, iluminam, afastam criaturas e permitem cozinhar carne. Elas consomem combustível, então alimente-as com madeira.
-- **Criação**: machado, picareta, lança, espada de cristal, fogueira, paredes, bandagens, carne assada e o sinalizador. Ferramentas e armas funcionam automaticamente depois de criadas.
-- **Fauna**: os Saltadores fogem de você e fornecem carne.
-- **Recursos renascem** com o tempo. Arbustos voltam a dar frutas.
-- **Objetivos guiados** ensinam o jogo passo a passo.
-- **Minimapa** com névoa de exploração.
-- **Salvamento automático** no `localStorage` do navegador. Use "Continuar" no menu para retomar.
-- **Vitória**: construa o sinalizador (15 madeira, 20 pedra, 10 cristal, 5 fibra) e defenda-o por 2 minutos enquanto ele carrega, com criaturas atacando mesmo de dia.
+- **Mapa de 320 × 320 m gerado a cada partida**: cidade com quarteirões, casas com cômodos e móveis, mercado, farmácia, delegacia, oficina, posto de gasolina na rodovia, fazendas com celeiros, cabanas na floresta, lagos e carros abandonados.
+- **Saque**: cada móvel tem sua tabela de itens. A geladeira tem comida, a farmácia tem remédios e o armário da delegacia tem armas. Desmonte carros com chave inglesa para obter sucata.
+- **Sobrevivência**: vida, fome, sede, energia e fôlego. Mordidas podem causar **sangramento** e **infecção**; o sangramento se trata com bandagem e a infecção com antibióticos. Água de lago e carne crua podem fazer mal.
+- **Combate em primeira pessoa**: armas de corpo a corpo com durabilidade (faca, taco, taco com pregos, machado, picareta, lança) e de fogo com munição escassa e recarga (pistola, espingarda, rifle com luneta). Tiros na cabeça causam 2,5× de dano, e o arco é silencioso, com flechas que caem com a gravidade.
+- **Zumbis com sentidos**: enxergam pior à noite, ouvem tiros de longe e seguem um campo de navegação pelas portas e corredores até você. Há três tipos: comum, corredor e brutamontes. A cada 3 noites vem uma **horda**.
+- **Construção**: barricadas de madeira e de metal, portões que abrem e fecham, cercas de estacas que ferem quem as ataca, fogueira para cozinhar e ferver água, bancada de trabalho e saco de dormir. Os zumbis quebram estruturas que bloqueiam o caminho.
+- **Ciclo de dia e noite** (10 minutos por dia) com sol, lua, estrelas, neblina e sombras dinâmicas. A lanterna ilumina para onde você olha.
+- **Mochila com peso**: o limite é de 25 kg, ou 40 kg com mochila. Sobrecarregado, você fica lento.
+- Minimapa, salvamento automático no navegador e dois níveis de gráficos.
 
 ## Estrutura
 
-- `index.html`: estrutura da página, HUD e menus
-- `style.css`: visual da interface
-- `game.js`: motor do jogo (geração do mundo, física, IA, criação, renderização, iluminação, som e salvamento)
+- `index.html` e `style.css`: página, HUD e menus
+- `src/core.js`: utilidades, ruído, texturas procedurais e sons sintetizados
+- `src/data.js`: itens, armas, receitas e tabelas de saque
+- `src/models.js`: modelos 3D procedurais (pessoas, zumbis, cervos, armas, carros, estruturas e vegetação)
+- `src/world.js`: geração do mapa, colisão e grade de navegação
+- `src/entities.js`: zumbis, animais, balística e efeitos
+- `src/ui.js`: HUD, mochila, criação e saque
+- `src/main.js`: renderização em primeira pessoa, ciclo do dia, controles, combate, construção, hordas e salvamento
+- `vendor/three.min.js`: Three.js r128 (licença MIT, em `vendor/three-LICENSE`)
